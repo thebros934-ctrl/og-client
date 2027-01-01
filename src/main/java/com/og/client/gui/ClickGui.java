@@ -22,6 +22,7 @@ public class ClickGui extends Screen {
 	private Module.Category dragging;
 	private Module binding;
 	private int grabX, grabY;
+	private double lastMouseX, lastMouseY;
 
 	public ClickGui() {
 		super(Component.literal("OG CLIENT"));
@@ -31,6 +32,13 @@ public class ClickGui extends Screen {
 	protected void init() {
 		addRenderableWidget(Button.builder(Component.literal("Settings"),
 				b -> minecraft.gui.setScreen(new SettingsScreen(this))).bounds(width - 86, 6, 80, 20).build());
+	}
+
+	@Override
+	public void mouseMoved(double x, double y) {
+		lastMouseX = x;
+		lastMouseY = y;
+		super.mouseMoved(x, y);
 	}
 
 	private int[] panel(Module.Category c) {
@@ -43,9 +51,8 @@ public class ClickGui extends Screen {
 
 	@Override
 	public void extractRenderState(GuiGraphicsExtractor g) {
-		// mouse position in scaled gui pixels, read from the game window
-		double mouseX = minecraft.mouseHandler.xpos() * width / minecraft.getWindow().getScreenWidth();
-		double mouseY = minecraft.mouseHandler.ypos() * height / minecraft.getWindow().getScreenHeight();
+		double mouseX = lastMouseX;
+		double mouseY = lastMouseY;
 		// ease-out slide when the panel opens
 		float t = Math.min(1f, (System.currentTimeMillis() - opened) / 220f);
 		int slide = (int) ((1 - t) * (1 - t) * 40);
