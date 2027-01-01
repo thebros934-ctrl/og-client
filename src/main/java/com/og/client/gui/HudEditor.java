@@ -32,7 +32,7 @@ public class HudEditor extends Screen {
 			g.fill(m.x, m.y, m.x + 70, m.y + 12, 0xC0241C36);
 			g.text(font, m.name, m.x + 2, m.y + 2, Theme.accent());
 		}
-		super.extractRenderState(g, mouseX, mouseY, delta);
+		super.extractRenderState(g);
 	}
 
 	@Override
