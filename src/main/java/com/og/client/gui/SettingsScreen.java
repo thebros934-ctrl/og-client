@@ -63,7 +63,7 @@ public class SettingsScreen extends Screen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) {
+	public void extractRenderState(GuiGraphicsExtractor g) {
 		g.fill(0, 0, width, height, Theme.BG);
 		g.centeredText(font, "OG CLIENT SETTINGS", width / 2, 20, Theme.accent());
 		super.extractRenderState(g);
