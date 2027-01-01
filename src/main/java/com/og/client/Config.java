@@ -20,10 +20,10 @@ public final class Config {
 	}
 
 	public static final class Data {
-		int theme;
-		Map<String, ModuleState> modules = new HashMap<>();
-		Map<String, int[]> panels = new HashMap<>();
-		List<Waypoint> waypoints = new ArrayList<>();
+		public int theme;
+		public Map<String, ModuleState> modules = new HashMap<>();
+		public Map<String, int[]> panels = new HashMap<>();
+		public List<Waypoint> waypoints = new ArrayList<>();
 	}
 
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
