@@ -18,7 +18,7 @@ public final class Hud {
 	public static void notify(String text) {
 		note = text;
 		noteUntil = System.currentTimeMillis() + 2000;
-		Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.4f));
+		Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.4f, 1.0f));
 	}
 
 	static void render(GuiGraphicsExtractor g) {
