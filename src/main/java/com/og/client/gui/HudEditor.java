@@ -26,7 +26,7 @@ public class HudEditor extends Screen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) {
+	public void extractRenderState(GuiGraphicsExtractor g) {
 		g.centeredText(font, "Drag the boxes, then press Esc", width / 2, height / 2, Theme.TEXT);
 		for (Module m : items()) {
 			g.fill(m.x, m.y, m.x + 70, m.y + 12, 0xC0241C36);
