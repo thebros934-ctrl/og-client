@@ -42,7 +42,10 @@ public class ClickGui extends Screen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) {
+	public void extractRenderState(GuiGraphicsExtractor g) {
+		// mouse position in scaled gui pixels, read from the game window
+		double mouseX = minecraft.mouseHandler.xpos() * width / minecraft.getWindow().getScreenWidth();
+		double mouseY = minecraft.mouseHandler.ypos() * height / minecraft.getWindow().getScreenHeight();
 		// ease-out slide when the panel opens
 		float t = Math.min(1f, (System.currentTimeMillis() - opened) / 220f);
 		int slide = (int) ((1 - t) * (1 - t) * 40);
@@ -70,7 +73,7 @@ public class ClickGui extends Screen {
 			}
 		}
 		g.text(font, tip, 10, height - 14, Theme.TEXT);
-		super.extractRenderState(g, mouseX, mouseY, delta);
+		super.extractRenderState(g);
 	}
 
 	private static boolean inside(double mx, double my, int x, int y) {
