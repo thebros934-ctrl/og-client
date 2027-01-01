@@ -23,18 +23,17 @@ public class HudEditor extends Screen {
 	private static List<Module> items() {
 		return List.of(Modules.FPS, Modules.COORDS, Modules.CPS, Modules.MOTION, Modules.KEYS, Modules.ARMOUR,
 				Modules.INVENTORY, Modules.TARGET, Modules.BLOCK, Modules.WAYPOINTS).stream().filter(m -> m.enabled).toList();
-	}
-
-	@Override
-	public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) {
-		g.centeredText(font, "Drag the boxes, then press Esc", width / 2, height / 2, Theme.TEXT);
-		for (Module m : items()) {
-			g.fill(m.x, m.y, m.x + 70, m.y + 12, 0xC0241C36);
-			g.text(font, m.name, m.x + 2, m.y + 2, Theme.accent());
-		}
-		super.extractRenderState(g);
-	}
-
+	} 
+	
+@Override
+public void extractRenderState(GuiGraphicsExtractor g) {
+    g.centeredText(font, "Drag the boxes, then press Esc", width / 2, height / 2, Theme.TEXT);
+    for (Module m : items()) {
+        g.fill(m.x, m.y, m.x + 70, m.y + 12, 0xC0241C36);
+        g.text(font, m.name, m.x + 2, m.y + 2, Theme.accent());
+    }
+    super.extractRenderState(g);
+}
 	@Override
 	public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
 		for (Module m : items()) {
